@@ -14,7 +14,7 @@ module.exports = {
       var relative = String(page.path || '').replace(/\\/g, '/');
       if (!/\.md$/i.test(relative) || /(^|\/)(README|SUMMARY)\.md$/i.test(relative)) return page;
       var sourcePath = config.sourcePrefix + '/' + relative;
-      var cms = 'https://app.pagescms.org/' + config.repository + '/' + config.branch;
+      var cms = 'https://app.pagescms.org/github/' + config.repository + '/' + config.branch;
       var editUrl = cms + '/file/' + entryName(sourcePath);
       var advancedUrl = 'https://github.dev/' + config.repository + '/blob/' + encodeURIComponent(config.branch) + '/' +
         sourcePath.split('/').map(encodeURIComponent).join('/');

@@ -17,7 +17,9 @@ entries.forEach(function (e) {
   var html = path.join(build.site, match[1] === 'markdownsFile2' ? 'book2' : '', match[2] + '.html');
   assert(fs.existsSync(html), 'Missing rendered page ' + html);
   var text = fs.readFileSync(html, 'utf8');
-  assert(text.indexOf('https://app.pagescms.org/KentTJ/markdownbook/notes-source/file/' + e.name) >= 0, 'Missing exact editor link ' + e.path);
+  assert(text.indexOf('https://app.pagescms.org/github/KentTJ/markdownbook/notes-source/file/' + e.name) >= 0, 'Missing exact editor link ' + e.path);
+  assert(text.indexOf('href="https://app.pagescms.org/github/KentTJ/markdownbook/notes-source"') >= 0, 'Missing current project link ' + e.path);
+  assert(text.indexOf('https://app.pagescms.org/KentTJ/') < 0, 'Obsolete Pages CMS route ' + e.path);
   assert(text.indexOf('notes-edit-bar') >= 0, 'Missing edit toolbar ' + e.path);
   var advanced = 'https://github.dev/KentTJ/markdownbook/blob/notes-source/' + e.path.split('/').map(encodeURIComponent).join('/');
   assert(text.indexOf(advanced) >= 0, 'Missing exact advanced editor link ' + e.path);

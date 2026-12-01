@@ -4027,7 +4027,14 @@ https://blog.csdn.net/fengningning/category_10663771.html    mesa系列
 编译： https://www.cnblogs.com/xiaomawo/p/17984783
 
 
+# 3D 基础
+粒子系统
+骨骼系统
+蒙皮系统
 
+光照系统
+
+法向贴图 ---->  平面  到   立体文理（包括光照）
 
 
 # 面试问题
